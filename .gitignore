@@ -208,3 +208,7 @@ cython_debug/
 
 # End of https://www.toptal.com/developers/gitignore/api/python,jupyternotebooks
 
+
+# LTO incremental cache (sibling of builddir)
+lto_cache/
+*/lto_cache/
