@@ -64,8 +64,8 @@ jobs:
               container: 'ghcr.io/themachinethatgoesping/ubuntu-dep:latest',
               ccache: 'true',
               pip2: 'pip install -r requirements.txt --break-system-packages' }
-          - { name: 'ubuntu-24.04',
-              runs-on: 'ubuntu-24.04',
+          - { name: 'ubuntu-26.04',
+              runs-on: 'ubuntu-26.04',
               ccache: 'true',
               dep : 'sudo DEBIAN_FRONTEND=noninteractive apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y build-essential ccache pkg-config cmake python3-pip libboost-all-dev libcurl4-openssl-dev libgl1 libglib2.0-0 ninja-build', 
               pip : 'sudo pip install meson meson-python --break-system-packages && pip install pytest numpy --break-system-packages',
@@ -99,12 +99,12 @@ jobs:
       if:  ${{matrix.pip}}
       run: ${{matrix.pip}}
 
-    - name: activate gcc-14 toolchain
-      if: ${{ matrix.name == 'ubuntu-24.04' }}
+    - name: activate gcc-16 toolchain
+      if: ${{ matrix.name == 'ubuntu-26.04' }}
       run: |
-        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y gcc-14 g++-14
-        sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 140
-        sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 140
+        sudo DEBIAN_FRONTEND=noninteractive apt-get install -y gcc-16 g++-16
+        sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-16 140
+        sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-16 140
 
     - name: configure meson
       run: meson setup builddir -Dunity=on -Dunity_size=9999999 -Dpython.install_env=auto -Dprefix=/usr/ --default-library=static -Duse_lto=false;
